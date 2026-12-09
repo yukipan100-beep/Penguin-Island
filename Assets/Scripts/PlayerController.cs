@@ -8,13 +8,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpForce = 5f;
     [SerializeField] float rotationSpeed = 720f; // RotateTowardsは「度/秒」なので大きめの値にする
 
-    Vector3 moveDirection = Vector3.zero;
     CharacterController controller;
+    SimpleAnimation simpleAnimation;
+
+    Vector3 moveDirection = Vector3.zero;
     Vector2 input;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        simpleAnimation = GetComponent<SimpleAnimation>();
     }
 
     void Update()
@@ -40,14 +43,28 @@ public class PlayerController : MonoBehaviour
             moveDirection.x = move.x;
             moveDirection.z = move.z;
 
+            if(move.magnitude > 0.01f)
+            {
+                simpleAnimation["Walk"].speed = 3;
+                simpleAnimation.Play("Walk");
+            }
+            else
+            {
+                simpleAnimation.Play("Idle");
+            }
+
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 moveDirection.y = jumpForce;
+
+                simpleAnimation.Play("Jump");
             }
         }
 
         moveDirection.y += gravity * Time.deltaTime;
         controller.Move(moveDirection * Time.deltaTime);
+
+        
     }
 
     void Rotation()
