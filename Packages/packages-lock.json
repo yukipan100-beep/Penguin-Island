@@ -1,5 +1,11 @@
 {
   "dependencies": {
+    "com.leth.instantpipes": {
+      "version": "file:C:/Users/yukip/Downloads/InstantPipes-main/InstantPipes-main",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.10",
       "depth": 0,
