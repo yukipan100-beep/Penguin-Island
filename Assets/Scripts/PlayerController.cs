@@ -17,6 +17,10 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        //マウスカーソル非表示＆ロック
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
         controller = GetComponent<CharacterController>();
         simpleAnimation = GetComponent<SimpleAnimation>();
     }
