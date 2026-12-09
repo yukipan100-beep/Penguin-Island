@@ -1,18 +1,19 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("ƒpƒ‰ƒ[ƒ^[")]
+    [Header("ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼")]
     [SerializeField] float moveSpeed = 8f;
     [SerializeField] float gravity = -9.81f;
     [SerializeField] float jumpForce = 5f;
-    [SerializeField] float rotationSpeed = 720f; // RotateTowards‚Íu“x/•bv‚È‚Ì‚Å‘å‚«‚ß‚Ì’l‚É‚·‚é
+    [SerializeField] float rotationSpeed = 15f;
 
     CharacterController controller;
     SimpleAnimation simpleAnimation;
 
     Vector3 moveDirection = Vector3.zero;
     Vector2 input;
+    Vector3 cameraMoveDirection; // ã‚«ãƒ¡ãƒ©åŸºæº–ã®ç§»å‹•æ–¹å‘ã‚’ä¿æŒ
 
     void Start()
     {
@@ -22,28 +23,34 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        input = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
-
         Move();
         Rotation();
     }
 
     private void Move()
     {
+        input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+
+        Vector3 cameraForward = Camera.main.transform.forward;
+        Vector3 cameraRight = Camera.main.transform.right;
+
+        cameraForward.y = 0;
+        cameraRight.y = 0;
+
+        cameraForward.Normalize();
+        cameraRight.Normalize();
+
+        cameraMoveDirection = Vector3.ClampMagnitude(cameraForward * input.y + cameraRight * input.x, 1f);
+
+        //åœ°é¢åˆ¤å®š
         if (controller.isGrounded)
         {
-            // Ú’n’†‚Ì—‰º‘¬“x‚ğƒŠƒZƒbƒg
             if (moveDirection.y < 0)
             {
                 moveDirection.y = -2f;
             }
 
-            // æ“¾Ï‚İ‚Ì input ‚ğg‚¢ATransformDirection ‚Íg‚í‚È‚¢
-            Vector3 move = new Vector3(input.x, 0, input.y).normalized * moveSpeed;
-            moveDirection.x = move.x;
-            moveDirection.z = move.z;
-
-            if(move.magnitude > 0.01f)
+            if (cameraMoveDirection.magnitude > 0.01f)
             {
                 simpleAnimation["Walk"].speed = 3;
                 simpleAnimation.Play("Walk");
@@ -53,28 +60,26 @@ public class PlayerController : MonoBehaviour
                 simpleAnimation.Play("Idle");
             }
 
+            //ã‚¸ãƒ£ãƒ³ãƒ—å‡¦ç†
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 moveDirection.y = jumpForce;
-
                 simpleAnimation.Play("Jump");
             }
         }
 
         moveDirection.y += gravity * Time.deltaTime;
-        controller.Move(moveDirection * Time.deltaTime);
 
-        
+        Vector3 finalMovement = (cameraMoveDirection * moveSpeed) + (Vector3.up * moveDirection.y);
+        controller.Move(finalMovement * Time.deltaTime);
     }
 
     void Rotation()
     {
-        Vector3 direction = new Vector3(input.x, 0, input.y);
-
-        if(direction.sqrMagnitude > 0.01f)
+        if (cameraMoveDirection.sqrMagnitude > 0.01f)
         {
-            transform.forward = Vector3.Slerp(transform.forward, direction.normalized, Time.deltaTime * rotationSpeed);
+            Quaternion targetRotation = Quaternion.LookRotation(cameraMoveDirection);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
         }
-
     }
 }
