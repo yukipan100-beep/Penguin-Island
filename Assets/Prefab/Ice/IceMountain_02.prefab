@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5933020864183096239
+--- !u!1 &7799598339947194755
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,46 +8,46 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1038659201753885700}
-  - component: {fileID: 1987756951464953500}
-  - component: {fileID: 3543636044334548760}
+  - component: {fileID: 7422955339616670871}
+  - component: {fileID: 587235629246266439}
+  - component: {fileID: 8268872893083637430}
   m_Layer: 0
-  m_Name: Ice 5
+  m_Name: IceMountain_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1038659201753885700
+--- !u!4 &7422955339616670871
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5933020864183096239}
+  m_GameObject: {fileID: 7799598339947194755}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 6.7486483e-10, z: 0.0000000056458425, w: 0.7071067}
-  m_LocalPosition: {x: -0.0000000017881393, y: 0, z: 0}
-  m_LocalScale: {x: 0.042862855, y: 0.042862855, z: 0.042862855}
-  m_ConstrainProportionsScale: 0
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1987756951464953500
+--- !u!33 &587235629246266439
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5933020864183096239}
-  m_Mesh: {fileID: -228714901412654660, guid: 0197861a5b6f2d74199407756c61a636, type: 3}
---- !u!23 &3543636044334548760
+  m_GameObject: {fileID: 7799598339947194755}
+  m_Mesh: {fileID: 2792592484033676519, guid: 1da7dc19fb648f44f911554e642ca06b, type: 3}
+--- !u!23 &8268872893083637430
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5933020864183096239}
+  m_GameObject: {fileID: 7799598339947194755}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -58,17 +58,10 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6172187941049482598, guid: 0197861a5b6f2d74199407756c61a636, type: 3}
-  - {fileID: -2725042833222668989, guid: 0197861a5b6f2d74199407756c61a636, type: 3}
-  - {fileID: -5563301277899139222, guid: 0197861a5b6f2d74199407756c61a636, type: 3}
+  - {fileID: 2100000, guid: 3df5d7d2592485548871553f2e2c8d57, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -86,9 +79,7 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
