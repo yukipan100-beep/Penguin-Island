@@ -6,13 +6,18 @@ using UnityEngine;
 
 public class CampFire : MonoBehaviour
 {
-    void Start()
-    {
-        
-    }
 
-    void Update()
+    void OnTriggerEnter(Collider other)
     {
-        
+        if(other.CompareTag("Player"))
+        {
+            Stick stick = other.GetComponentInChildren<Stick>();
+
+            if(Input.GetKeyDown(KeyCode.F))
+            {
+                // ƒvƒŒƒCƒ„[‚ª‚Á‚Ä‚¢‚é–_‚É‰Î‚ğ‚Â‚¯‚é
+                stick.Ignite();
+            }
+        }
     }
 }

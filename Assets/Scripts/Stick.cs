@@ -23,6 +23,6 @@ public class Stick : MonoBehaviour
             return;
         }
 
-        fireEffect.SetActive(false);
+        fireEffect.SetActive(true);
     }
 }
