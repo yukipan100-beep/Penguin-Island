@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// アイテム取得範囲に来たらアイテム取得ボタンを表示する
+/// アイテム取得範囲に来たらアイテム取得ボタン(UI)を表示する
 /// </summary>
 
 public class InteractionObject : MonoBehaviour

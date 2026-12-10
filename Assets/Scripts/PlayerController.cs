@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
     Vector2 input;
     Vector3 cameraMoveDirection; // カメラ基準の移動方向を保持
 
-    GameObject holdItem; //取得範囲にあるアイテム保持
+    GameObject holdItem; //取得範囲にあるアイテムを保持
     bool isHoldingItem = false; // アイテムを持っているかどうかのフラグ
 
     void Start()
@@ -37,8 +37,7 @@ public class PlayerController : MonoBehaviour
 
         if (isHoldingItem && Input.GetKeyDown(KeyCode.F))
         {
-            holdItem.transform.SetParent(itemSetPosition);
-            holdItem.gameObject.transform.localPosition = Vector3.zero;
+            PickUpItem();
         }
     }
 
@@ -96,6 +95,17 @@ public class PlayerController : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(cameraMoveDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
         }
+    }
+
+    /// <summary>
+    /// アイテムを拾う処理
+    /// </summary>
+    void PickUpItem()
+    {
+        holdItem.transform.SetParent(itemSetPosition);
+        holdItem.gameObject.transform.localPosition = Vector3.zero;
+
+        Debug.Log(holdItem.name + "を拾いました");
     }
 
     private void OnTriggerEnter(Collider other)
