@@ -8,12 +8,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpForce = 5f;
     [SerializeField] float rotationSpeed = 15f;
 
+    [SerializeField] Transform itemSetPosition;
+
     CharacterController controller;
     SimpleAnimation simpleAnimation;
 
     Vector3 moveDirection = Vector3.zero;
     Vector2 input;
     Vector3 cameraMoveDirection; // カメラ基準の移動方向を保持
+
+    GameObject holdItem; //取得範囲にあるアイテム保持
+    bool isHoldingItem = false; // アイテムを持っているかどうかのフラグ
 
     void Start()
     {
@@ -29,6 +34,12 @@ public class PlayerController : MonoBehaviour
     {
         Move();
         Rotation();
+
+        if (isHoldingItem && Input.GetKeyDown(KeyCode.F))
+        {
+            holdItem.transform.SetParent(itemSetPosition);
+            holdItem.gameObject.transform.localPosition = Vector3.zero;
+        }
     }
 
     private void Move()
@@ -84,6 +95,24 @@ public class PlayerController : MonoBehaviour
         {
             Quaternion targetRotation = Quaternion.LookRotation(cameraMoveDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Item"))
+        {
+            isHoldingItem = true;
+            holdItem = other.gameObject;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Item"))
+        {
+            isHoldingItem = false;
+            holdItem = null;
         }
     }
 }
