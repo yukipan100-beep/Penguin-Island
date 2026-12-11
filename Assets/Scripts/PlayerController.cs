@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -9,6 +10,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float rotationSpeed = 15f;
 
     [SerializeField] Transform itemSetPosition;
+    [SerializeField] GameObject interactionUI;
+    [SerializeField] Text promptText;
+ 
+    public Stick CurrentStick { get; private set; }
+
+    //今範囲内にあるインタラクション対象
+    IInteractable currentTarget;
 
     CharacterController controller;
     SimpleAnimation simpleAnimation;
@@ -16,9 +24,6 @@ public class PlayerController : MonoBehaviour
     Vector3 moveDirection = Vector3.zero;
     Vector2 input;
     Vector3 cameraMoveDirection; // カメラ基準の移動方向を保持
-
-    GameObject holdItem; //取得範囲にあるアイテムを保持
-    bool isHoldingItem = false; // アイテムを持っているかどうかのフラグ
 
     void Start()
     {
@@ -28,17 +33,15 @@ public class PlayerController : MonoBehaviour
 
         controller = GetComponent<CharacterController>();
         simpleAnimation = GetComponent<SimpleAnimation>();
+
+        interactionUI.SetActive(false);
     }
 
     void Update()
     {
         Move();
         Rotation();
-
-        if (isHoldingItem && Input.GetKeyDown(KeyCode.F))
-        {
-            PickUpItem();
-        }
+        HandleInteraction();
     }
 
     private void Move()
@@ -98,31 +101,52 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// アイテムを拾う処理
+    /// UI表示を拾ったときの処理
     /// </summary>
-    void PickUpItem()
+    void HandleInteraction()
     {
-        holdItem.transform.SetParent(itemSetPosition);
-        holdItem.gameObject.transform.localPosition = Vector3.zero;
+        //範囲内に対象がいて、持つことができるならUIを表示
+        if(currentTarget != null && currentTarget.CanInteract(this))
+        {
+            interactionUI.SetActive(true);
+            promptText.text = currentTarget.GetPromptText();
 
-        Debug.Log(holdItem.name + "を拾いました");
+            if(Input.GetKeyDown(KeyCode.F))
+            {
+                currentTarget.Interact(this);
+            }
+        }
+        else
+        {
+            interactionUI.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// Stickから呼ばれる
+    /// 棒を手にセットする
+    /// </summary>
+    public void HoldStick(Stick stick)
+    {
+        CurrentStick = stick;
+        stick.transform.SetParent(itemSetPosition);
+        stick.transform.localPosition = Vector3.zero;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Item"))
+        //IInteractableを継承したコンポーネントがアタッチされていたら
+        if (other.TryGetComponent(out IInteractable interactable))
         {
-            isHoldingItem = true;
-            holdItem = other.gameObject;
+            currentTarget = interactable;
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Item"))
+        if (other.TryGetComponent(out IInteractable interactable) && interactable == currentTarget)
         {
-            isHoldingItem = false;
-            holdItem = null;
+            currentTarget = null;
         }
     }
 }

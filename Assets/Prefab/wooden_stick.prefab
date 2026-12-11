@@ -142,6 +142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stick
   fireEffect: {fileID: 8902549002010874292}
+  interactText: "[F] \u62FE\u3046"
 --- !u!1001 &7607950840997022652
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -191,6 +192,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 308135598455796553, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
+      propertyPath: moveWithTransform
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 308135598455796553, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
       propertyPath: InitialModule.size3D
       value: 0
       objectReference: {fileID: 0}
@@ -212,6 +217,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1304051428660009480, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437417037329666877, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
+      propertyPath: moveWithTransform
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3437417037329666877, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
@@ -300,15 +309,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5433116380897718921, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.86
+      value: -0.12
       objectReference: {fileID: 0}
     - target: {fileID: 5433116380897718921, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.14
+      value: 0.98
       objectReference: {fileID: 0}
     - target: {fileID: 5433116380897718921, guid: f64fab38a6531ae4cb36bdf78cc42c58, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.12
+      value: 0.15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

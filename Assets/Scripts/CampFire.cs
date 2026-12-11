@@ -4,20 +4,27 @@ using UnityEngine;
 /// –Ø‚Ì–_‚É‰Î‚ğ‚Â‚¯‚éƒXƒNƒŠƒvƒg
 /// </summary>
 
-public class CampFire : MonoBehaviour
+public class CampFire : MonoBehaviour, IInteractable
 {
+    [SerializeField] string interactText = "[F] ‰Î‚ğ‚Â‚¯‚é";
 
-    void OnTriggerEnter(Collider other)
+    public bool CanInteract(PlayerController player)
     {
-        if(other.CompareTag("Player"))
-        {
-            Stick stick = other.GetComponentInChildren<Stick>();
+        //‚Ü‚¾E‚Á‚Ä‚¢‚È‚¯‚ê‚Îtrue‚ğ•Ô‚·
+        return !player.CurrentStick.IsBurning;
+    }
 
-            if(Input.GetKeyDown(KeyCode.F))
-            {
-                // ƒvƒŒƒCƒ„[‚ª‚Á‚Ä‚¢‚é–_‚É‰Î‚ğ‚Â‚¯‚é
-                stick.Ignite();
-            }
-        }
+    public string GetPromptText()
+    {
+        return interactText;
+    }
+
+    /// <summary>
+    /// E‚í‚ê‚½‚Æ‚«‚Ìˆ—
+    /// </summary>
+    public void Interact(PlayerController player)
+    {
+        player.CurrentStick.Ignite();
+        Debug.Log("–Ø‚Ì–_‚É‰Î‚ª‚Â‚«‚Ü‚µ‚½!");
     }
 }
