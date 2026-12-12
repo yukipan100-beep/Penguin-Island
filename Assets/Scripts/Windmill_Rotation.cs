@@ -7,14 +7,23 @@ using UnityEngine;
 public class Windmill_Rotation : MonoBehaviour
 {
     [SerializeField] float rotationSpeed = 10f; // 回転速度
-    void Start()
-    {
 
-    }
+    bool isRotation = false;
 
     void Update()
     {
-        //イベント時に回転するようにする
-        transform.Rotate(0, 0, rotationSpeed * Time.deltaTime);
+        if(isRotation)
+        {
+            //イベント時に回転するようにする
+            transform.Rotate(0, 0, rotationSpeed * Time.deltaTime);
+        }
+    }
+
+    /// <summary>
+    /// Timelineから呼び出す
+    /// </summary>
+    public void StartRotation()
+    {
+        isRotation = true;
     }
 }

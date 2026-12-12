@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.Events;
 
 /// <summary>
 /// IceRock_03Parentにアタッチ
@@ -9,6 +10,9 @@ public class IceRock : MonoBehaviour
 {
     [SerializeField] GameObject iceRock;
     [SerializeField] float meltDuration = 3f;
+
+    [Header("/氷を溶かしたときのイベントムービー")]
+    [SerializeField] UnityEvent onMelt;
 
     bool isMelt = false;
 
@@ -28,6 +32,8 @@ public class IceRock : MonoBehaviour
             .OnComplete(() =>
             {
                 Destroy(gameObject);
+
+                onMelt?.Invoke();
                 Debug.Log("氷を溶かしました");
             });
         }
