@@ -10030,6 +10030,7 @@ GameObject:
   - component: {fileID: 6377102730222638506}
   - component: {fileID: 2676712071025444107}
   - component: {fileID: 7322751335930484819}
+  - component: {fileID: 8088295160373145133}
   m_Layer: 0
   m_Name: CampFireGroup
   m_TagString: Untagged
@@ -10087,6 +10088,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 980dea9b78f6b7f4c96cf0782ad1a714, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampFire
+  outLine: {fileID: 8088295160373145133}
+  interactText: "[F] \u706B\u3092\u3064\u3051\u308B"
+--- !u!114 &8088295160373145133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8262842136053453294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 3.5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &9044369681106204657
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// 木の棒に火をつけるスクリプト
@@ -6,12 +7,28 @@ using UnityEngine;
 
 public class CampFire : MonoBehaviour, IInteractable
 {
+    [SerializeField] Outline outLine;
+
     [SerializeField] string interactText = "[F] 火をつける";
 
-    public bool CanInteract(PlayerController player)
+    void Start()
     {
-        //まだ拾っていなければtrueを返す
-        return !player.CurrentStick.IsBurning;
+        IsOutLineVisible(false);
+    }
+
+    public bool CanInteract(PlayerEquipment player)
+    {
+        //まだ木の棒を持っていなければ
+        if (player.CurrentStick == null) return　false;
+
+        //火がついていたら
+        if(player.CurrentStick.IsBurning)
+        {
+            return false;
+        }
+
+        //両方クリアしていたら
+        return true;
     }
 
     public string GetPromptText()
@@ -22,9 +39,18 @@ public class CampFire : MonoBehaviour, IInteractable
     /// <summary>
     /// 拾われたときの処理
     /// </summary>
-    public void Interact(PlayerController player)
+    public void Interact(PlayerEquipment player)
     {
         player.CurrentStick.Ignite();
         Debug.Log("木の棒に火がつきました!");
+    }
+
+    /// <summary>
+    /// アウトラインの表示・非表示
+    /// </summary>
+
+    public void IsOutLineVisible(bool visible)
+    {
+        outLine.enabled = (visible);
     }
 }

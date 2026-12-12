@@ -1,9 +1,11 @@
 
 public interface IInteractable
 {
-    void Interact(PlayerController player); //Fキーを押したときの処理
+    void Interact(PlayerEquipment equipment); //Fキーを押したときの処理
 
-    bool CanInteract(PlayerController player); //Fキーを押せるか
+    bool CanInteract(PlayerEquipment equipment); //Fキーを押せるか
 
     string GetPromptText(); //Fキーを押せるときに表示するテキスト
+
+    void IsOutLineVisible(bool visible);
 }

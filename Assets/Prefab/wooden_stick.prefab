@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 8396116013033779230}
   - component: {fileID: 2213256747534639566}
   - component: {fileID: 5343056137391970405}
-  - component: {fileID: 1501640659836210674}
-  - component: {fileID: 4608310524924589459}
   - component: {fileID: 4952727819407710995}
+  - component: {fileID: 9189931991939083759}
+  - component: {fileID: 1447609254988660021}
   m_Layer: 0
   m_Name: wooden_stick
   m_TagString: Item
@@ -94,7 +94,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1501640659836210674
+--- !u!114 &4952727819407710995
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -103,13 +103,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 6935519158774333963}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02ff10ef9a4e1794ba17dc55989276a8, type: 3}
+  m_Script: {fileID: 11500000, guid: 38e9baf5b9344fa4ea757511e6710c04, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
-  interactionText: "F: \u53D6\u308B"
-  interactionObj: {fileID: 0}
---- !u!65 &4608310524924589459
-BoxCollider:
+  m_EditorClassIdentifier: Assembly-CSharp::Stick
+  outLine: {fileID: 9189931991939083759}
+  fireEffect: {fileID: 8902549002010874292}
+  interactText: "[F] \u62FE\u3046"
+--- !u!114 &9189931991939083759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6935519158774333963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 3.5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!135 &1447609254988660021
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -127,22 +146,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10, y: 15, z: 10}
+  m_Radius: 18
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4952727819407710995
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6935519158774333963}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38e9baf5b9344fa4ea757511e6710c04, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Stick
-  fireEffect: {fileID: 8902549002010874292}
-  interactText: "[F] \u62FE\u3046"
 --- !u!1001 &7607950840997022652
 PrefabInstance:
   m_ObjectHideFlags: 0

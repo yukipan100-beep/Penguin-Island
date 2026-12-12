@@ -5,6 +5,8 @@ using UnityEngine;
 /// </summary>
 public class Stick : MonoBehaviour, IInteractable
 {
+    [SerializeField] Outline outLine;
+
     [SerializeField] GameObject fireEffect;
 
     [SerializeField] string interactText = "[F] E‚¤";
@@ -17,12 +19,16 @@ public class Stick : MonoBehaviour, IInteractable
     void Start()
     {
         fireEffect.SetActive(false);
+        IsOutLineVisible(false);
     }
 
-    public bool CanInteract(PlayerController player)
+    public bool CanInteract(PlayerEquipment player)
     {
-        //‚Ü‚¾E‚Á‚Ä‚¢‚È‚¯‚ê‚Îtrue‚ğ•Ô‚·
-        return !IsPickedUp;
+        //E‚Á‚Ä‚¢‚½‚ç
+        if(IsPickedUp) return false;
+
+        //E‚Á‚Ä‚¢‚È‚¯‚ê‚Î
+        return true;
     }
 
     public string GetPromptText()
@@ -33,11 +39,13 @@ public class Stick : MonoBehaviour, IInteractable
     /// <summary>
     /// E‚í‚ê‚½‚Æ‚«‚Ìˆ—
     /// </summary>
-    public void Interact(PlayerController player)
+    public void Interact(PlayerEquipment player)
     {
         IsPickedUp = true;
 
         player.HoldStick(this);
+
+        IsOutLineVisible(false);
 
         GetComponent<Collider>().enabled = false;
     }
@@ -56,5 +64,14 @@ public class Stick : MonoBehaviour, IInteractable
         }
 
         fireEffect.SetActive(true);
+    }
+
+    /// <summary>
+    /// ƒAƒEƒgƒ‰ƒCƒ“‚Ì•\¦E”ñ•\¦
+    /// </summary>
+
+    public void IsOutLineVisible(bool visible)
+    {
+        outLine.enabled = (visible);
     }
 }
