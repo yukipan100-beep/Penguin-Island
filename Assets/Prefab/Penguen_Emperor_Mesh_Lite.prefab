@@ -637,6 +637,7 @@ GameObject:
   - component: {fileID: 2155574860490280289}
   - component: {fileID: 3347949031557991817}
   - component: {fileID: 8066041376307290029}
+  - component: {fileID: 3290347356081821013}
   m_Layer: 0
   m_Name: Penguen_Emperor_Mesh_Lite
   m_TagString: Untagged
@@ -703,8 +704,6 @@ MonoBehaviour:
   gravity: -9.81
   jumpForce: 5
   rotationSpeed: 720
-  interactionUI: {fileID: 0}
-  promptText: {fileID: 0}
 --- !u!114 &2155574860490280289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -730,6 +729,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bfe82de2a98daf45a39ecc6553aa7da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
+  interactionUI: {fileID: 0}
+  promptText: {fileID: 0}
 --- !u!95 &8066041376307290029
 Animator:
   serializedVersion: 7
@@ -752,6 +753,39 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3290347356081821013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4831054585939611134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 1982a541949e6e140a7f82aaed8c0f50, type: 2}
+    - {fileID: 0}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7412242535076016136}
+          m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls: []
 --- !u!1 &4838103223450597828
 GameObject:
   m_ObjectHideFlags: 0

@@ -87,4 +87,14 @@ public class PlayerController : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
         }
     }
+
+    public void DisableControl()
+    {
+        enabled = false;
+    }
+
+    public void EnableControl()
+    {
+        enabled = true;
+    }
 }
