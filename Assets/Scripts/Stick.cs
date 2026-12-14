@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// –_‚É‰Î‚ğ‚Â‚¯‚éƒXƒNƒŠƒvƒg
 /// </summary>
-public class Stick : MonoBehaviour, IInteractable
+public class Stick : MonoBehaviour, IInteractable, IHoldable
 {
     [SerializeField] Outline outLine;
 
@@ -16,13 +16,15 @@ public class Stick : MonoBehaviour, IInteractable
     //‰Î‚ª‚Â‚¢‚Ä‚¢‚é‚©
     public bool IsBurning { get; private set; } = false;
 
+    public Transform HoldTransform => transform;
+
     void Start()
     {
         fireEffect.SetActive(false);
         IsOutLineVisible(false);
     }
 
-    public bool CanInteract(PlayerEquipment player)
+    public bool CanInteract(PlayerEquipment equipment)
     {
         //E‚Á‚Ä‚¢‚½‚ç
         if(IsPickedUp) return false;
@@ -39,11 +41,11 @@ public class Stick : MonoBehaviour, IInteractable
     /// <summary>
     /// E‚í‚ê‚½‚Æ‚«‚Ìˆ—
     /// </summary>
-    public void Interact(PlayerEquipment player)
+    public void Interact(PlayerEquipment equipment)
     {
-        IsPickedUp = true;
+        if (!equipment.HoldItem(this)) return;
 
-        player.HoldStick(this);
+        IsPickedUp = true;
 
         IsOutLineVisible(false);
 

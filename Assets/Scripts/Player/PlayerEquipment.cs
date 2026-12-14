@@ -8,19 +8,32 @@ public class PlayerEquipment : MonoBehaviour
 {
     [SerializeField] Transform itemSetPosition;
 
-    public Stick CurrentStick { get; private set; }
+    //現在持っているアイテム
+    public IHoldable CurrentItem {  get; private set; }
+
+    //アイテムを持っているか
+    public bool HasItem => CurrentItem != null;
 
     /// <summary>
     /// Stickから呼ばれる
     /// 棒を手にセットする
     /// </summary>
-    public void HoldStick(Stick stick)
+    public bool HoldItem(IHoldable item)
     {
-        CurrentStick = stick;
-        stick.transform.SetParent(itemSetPosition);
-        stick.transform.localPosition = Vector3.zero;
+        if (item == null) return false;
+        if(HasItem ) return false;
+
+        CurrentItem = item;
+        
+        Transform itemTransform = item.HoldTransform;
+
+        itemTransform.SetParent(itemSetPosition);
+
+        itemTransform.position = itemSetPosition.position;
 
 
         Debug.Log("木の棒を拾いました");
+
+        return true;
     }
 }

@@ -16,19 +16,23 @@ public class CampFire : MonoBehaviour, IInteractable
         IsOutLineVisible(false);
     }
 
-    public bool CanInteract(PlayerEquipment player)
+    public bool CanInteract(PlayerEquipment equipment)
     {
-        //‚Ü‚¾–Ø‚Ì–_‚ğ‚Á‚Ä‚¢‚È‚¯‚ê‚Î
-        if (player.CurrentStick == null) return@false;
-
-        //‰Î‚ª‚Â‚¢‚Ä‚¢‚½‚ç
-        if(player.CurrentStick.IsBurning)
+        //–Ø‚Ì–_‚È‚ç
+        if (equipment.CurrentItem is Stick stick)
         {
-            return false;
+            //‰Î‚ª‚Â‚¢‚Ä‚¢‚½‚ç
+            if (stick.IsBurning)
+            {
+                return false;
+            }
+
+            //—¼•ûƒNƒŠƒA‚µ‚Ä‚¢‚½‚ç
+            return true;
         }
 
-        //—¼•ûƒNƒŠƒA‚µ‚Ä‚¢‚½‚ç
-        return true;
+        //‚»‚êˆÈŠO‚È‚ç
+        return false;
     }
 
     public string GetPromptText()
@@ -39,10 +43,13 @@ public class CampFire : MonoBehaviour, IInteractable
     /// <summary>
     /// E‚í‚ê‚½‚Æ‚«‚Ìˆ—
     /// </summary>
-    public void Interact(PlayerEquipment player)
+    public void Interact(PlayerEquipment equipment)
     {
-        player.CurrentStick.Ignite();
-        Debug.Log("–Ø‚Ì–_‚É‰Î‚ª‚Â‚«‚Ü‚µ‚½!");
+        if (equipment.CurrentItem is Stick stick)
+        {
+            stick.Ignite();
+            Debug.Log("–Ø‚Ì–_‚É‰Î‚ª‚Â‚«‚Ü‚µ‚½!");
+        }
     }
 
     /// <summary>
