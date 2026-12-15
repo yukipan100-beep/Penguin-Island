@@ -8,16 +8,18 @@ public class Mirro : MonoBehaviour, IInteractable, IHoldable
 
     [SerializeField] string interactText = "[F] ‰Î‚ð‚Â‚¯‚é";
 
-    [SerializeField] float rotationDuration = 1f;
-    [SerializeField] int rotationDirection = 1; //1or-1
-    const float rotationAmount = 90;
+    [SerializeField] int startRotation;
+    [SerializeField, Header("‰½•b‚©‚¯‚Ä‰ñ“]‚·‚é‚©")] float rotationDuration = 1f;
+    [SerializeField, Header("‰ñ“]‚·‚éŒü‚«")] int rotationDirection = 1; //1or-1
+
+    const int rotationAmount = 90;
 
     //‰ñ‚Á‚Ä‚¢‚é‚©
     bool isRotating = false;
 
     Vector3 clearEuler;
 
-    int rotationIndex = 1;
+    int rotationIndex = 0;
 
     public Transform HoldTransform => transform;
 
@@ -26,7 +28,14 @@ public class Mirro : MonoBehaviour, IInteractable, IHoldable
         IsOutLineVisible(false);
         boxCollider.enabled = false;
 
-        transform.eulerAngles += new Vector3(0, rotationAmount * rotationDirection, 0);
+        transform.eulerAngles += new Vector3(0, startRotation * rotationDirection, 0);
+
+        rotationIndex = (startRotation * rotationDirection / rotationAmount) % 4;
+
+        if(rotationIndex < 0)
+        {
+            rotationIndex += 4;
+        }
     }
 
     public bool CanInteract(PlayerEquipment equipment)
@@ -55,12 +64,11 @@ public class Mirro : MonoBehaviour, IInteractable, IHoldable
 
         transform.DORotate(targetRotate, rotationDuration, RotateMode.Fast).OnComplete(() =>
         {
-            rotationIndex++;
+            rotationIndex += rotationDirection;
+
             rotationIndex %= 4;
 
             //4‚É‚È‚Á‚½‚ç0‚É–ß‚·
-            rotationIndex = 0;
-
             if (rotationIndex == 0)
             {
                 boxCollider.enabled = true;
@@ -70,6 +78,7 @@ public class Mirro : MonoBehaviour, IInteractable, IHoldable
                 boxCollider.enabled = false;
             }
 
+            Debug.Log("Collider : " + boxCollider.enabled);
 
             isRotating = false;
         });
