@@ -62,8 +62,6 @@ public class Laser : MonoBehaviour
                 }
                 else if (hit.collider.CompareTag("Light"))
                 {
-                    Debug.Log("Light‚É“–‚½‚è‚Ü‚µ‚½");
-
                     hitLightThisFrame = true;
                     break;
                 }
@@ -86,6 +84,8 @@ public class Laser : MonoBehaviour
         if(hitLightThisFrame && !isClear)
         {
             isClear = true;
+            Debug.Log("Light‚É“–‚½‚è‚Ü‚µ‚½");
+
             //TimeLine
         }
 

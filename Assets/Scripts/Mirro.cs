@@ -12,13 +12,11 @@ public class Mirro : MonoBehaviour, IInteractable, IHoldable
     [SerializeField, Header("‰½•b‚©‚¯‚Ä‰ñ“]‚·‚é‚©")] float rotationDuration = 1f;
     [SerializeField, Header("‰ñ“]‚·‚éŒü‚«")] int rotationDirection = 1; //1or-1
 
+    //1‰ñ‚Ì‰ñ“]—Ê
     const int rotationAmount = 90;
 
     //‰ñ‚Á‚Ä‚¢‚é‚©
     bool isRotating = false;
-
-    Vector3 clearEuler;
-
     int rotationIndex = 0;
 
     public Transform HoldTransform => transform;
