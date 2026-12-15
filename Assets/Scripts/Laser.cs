@@ -24,7 +24,6 @@ public class Laser : MonoBehaviour
 
         if (distance < maxDistance)
         {
-            Debug.Log("ƒŒ[ƒU[”ÍˆÍ‚É“ü‚è‚Ü‚µ‚½");
             Reflect();
 
             lineRenderer.enabled = true;

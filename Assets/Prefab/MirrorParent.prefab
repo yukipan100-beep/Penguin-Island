@@ -101,7 +101,8 @@ GameObject:
   - component: {fileID: 8646552040940917321}
   - component: {fileID: 8508236590410225276}
   - component: {fileID: 3915709606589222333}
-  - component: {fileID: 8938202917003992057}
+  - component: {fileID: 7796893394741566911}
+  - component: {fileID: 43859800430824364}
   m_Layer: 0
   m_Name: MirrorParent
   m_TagString: Mirror
@@ -137,8 +138,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d87aa9f5f256a44d98d505c05a3bd2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mirro
+  boxCollider: {fileID: 43859800430824364}
   outLine: {fileID: 3915709606589222333}
-  interactText: "[F] \u62FE\u3046"
+  interactText: "[F] \u56DE\u3059"
+  rotationDuration: 1
+  rotationDirection: 1
 --- !u!114 &3915709606589222333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,8 +161,8 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!65 &8938202917003992057
-BoxCollider:
+--- !u!135 &7796893394741566911
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -176,8 +180,29 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4815113, y: 0.59, z: 0.8}
-  m_Center: {x: -0.06, y: 0.02, z: -0.03}
+  m_Radius: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!65 &43859800430824364
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4403372087571702939}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.37, y: 0.55, z: -0.02}
+  m_Center: {x: -0.06, y: 0.03, z: -0.09}
 --- !u!1 &5354188924454683102
 GameObject:
   m_ObjectHideFlags: 0
