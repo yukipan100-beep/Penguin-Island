@@ -10,6 +10,11 @@ public class Mirro : MonoBehaviour, IInteractable, IHoldable
 
     public Transform HoldTransform => transform;
 
+    void Start()
+    {
+        IsOutLineVisible(false);
+    }
+
     public bool CanInteract(PlayerEquipment equipment)
     {
         //èEÇ¡ÇƒÇ¢ÇΩÇÁ
@@ -35,16 +40,6 @@ public class Mirro : MonoBehaviour, IInteractable, IHoldable
 
     public void IsOutLineVisible(bool visible)
     {
-        
-    }
-
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
+        outLine.enabled = visible;
     }
 }

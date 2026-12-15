@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 3907694788846052202}
   - component: {fileID: 3894467341681234647}
   - component: {fileID: 4270297969613916753}
+  - component: {fileID: 6045850045172799096}
   m_Layer: 0
   m_Name: Base Lighthouse
   m_TagString: Untagged
@@ -182,6 +183,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6045850045172799096
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777150424545721124}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1301246430221211796, guid: 21744efb953223c419d9b92767133fea, type: 3}
 --- !u!1 &2187041766448343980
 GameObject:
   m_ObjectHideFlags: 0
@@ -193,9 +216,10 @@ GameObject:
   - component: {fileID: 2616796561960349335}
   - component: {fileID: 316311956540447463}
   - component: {fileID: 5685990139456935483}
+  - component: {fileID: 1593925820916237545}
   m_Layer: 0
   m_Name: Light
-  m_TagString: Untagged
+  m_TagString: Light
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -208,14 +232,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2187041766448343980}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.122557886, y: 9.946714, z: -0.23440513}
   m_LocalScale: {x: 29.51063, y: 29.51063, z: 29.51063}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7970870571800178411}
   m_Father: {fileID: 662343785446302008}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!33 &316311956540447463
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -274,6 +298,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1593925820916237545
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2187041766448343980}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.020040542, y: 0.019999998, z: 0.025509968}
+  m_Center: {x: 0.000020331237, y: 1.9863432e-17, z: 0.0027550159}
 --- !u!1 &2585543663136184317
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,6 +542,7 @@ GameObject:
   - component: {fileID: 7064527807353576142}
   - component: {fileID: 5030951652854395607}
   - component: {fileID: 3873590752435738008}
+  - component: {fileID: 1075433118414379518}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -576,6 +622,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &1075433118414379518
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3666234525047880641}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2619086233303812490, guid: 21744efb953223c419d9b92767133fea, type: 3}
 --- !u!1 &6439039205703223935
 GameObject:
   m_ObjectHideFlags: 0
@@ -820,6 +888,7 @@ GameObject:
   - component: {fileID: 4007777855896402055}
   - component: {fileID: 5396658430503589670}
   - component: {fileID: 3492337699561436587}
+  - component: {fileID: 4660833878377622476}
   m_Layer: 0
   m_Name: Door.001
   m_TagString: Untagged
@@ -899,6 +968,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4660833878377622476
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7893967635467361425}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3459603051315571903, guid: 21744efb953223c419d9b92767133fea, type: 3}
 --- !u!1 &8845092376171383157
 GameObject:
   m_ObjectHideFlags: 0
