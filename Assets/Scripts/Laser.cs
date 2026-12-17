@@ -2,12 +2,14 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Assertions.Must;
+using UnityEngine.Events;
 
 public class Laser : MonoBehaviour
 {
     [SerializeField] Transform firstMirrorPosition;
     [SerializeField] float maxDistance = 50f;
     [SerializeField] int maxReflectCount = 3; //îΩéÀâÒêî
+    [SerializeField] UnityEvent lightEvent;
 
     LineRenderer lineRenderer;
     bool isClear = false;
@@ -20,6 +22,11 @@ public class Laser : MonoBehaviour
 
     void Update()
     {
+        if(Input.GetKeyDown(KeyCode.Return))
+        {
+            lightEvent?.Invoke();
+        }
+
         float distance = Vector3.Distance(transform.position, firstMirrorPosition.position);
 
         if (distance < maxDistance)
@@ -84,9 +91,9 @@ public class Laser : MonoBehaviour
         if(hitLightThisFrame && !isClear)
         {
             isClear = true;
-            Debug.Log("LightÇ…ìñÇΩÇËÇ‹ÇµÇΩ");
 
-            //TimeLine
+            lightEvent?.Invoke();
+            Debug.Log("LightÇ…ìñÇΩÇËÇ‹ÇµÇΩ");
         }
 
         Debug.DrawRay(transform.position, currentDirection * maxDistance, Color.red);

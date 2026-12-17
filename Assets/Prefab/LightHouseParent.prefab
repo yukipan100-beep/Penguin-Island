@@ -217,6 +217,8 @@ GameObject:
   - component: {fileID: 316311956540447463}
   - component: {fileID: 5685990139456935483}
   - component: {fileID: 1593925820916237545}
+  - component: {fileID: 6289408586411245716}
+  - component: {fileID: 7119315075931116415}
   m_Layer: 0
   m_Name: Light
   m_TagString: Light
@@ -319,6 +321,49 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.020040542, y: 0.019999998, z: 0.025509968}
   m_Center: {x: 0.000020331237, y: 1.9863432e-17, z: 0.0027550159}
+--- !u!114 &6289408586411245716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2187041766448343980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88e5a1b9afde6e44abf34bfc4fa35141, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rotation
+  rotationSpeed: 200
+--- !u!114 &7119315075931116415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2187041766448343980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 702ed4c1016b7904382674b28699819b, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6289408586411245716}
+          m_TargetAssemblyTypeName: Rotation, Assembly-CSharp
+          m_MethodName: StartRotation
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &2585543663136184317
 GameObject:
   m_ObjectHideFlags: 0

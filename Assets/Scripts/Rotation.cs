@@ -4,7 +4,7 @@ using UnityEngine;
 /// RotationParentにアタッチ
 /// </summary>
 
-public class Windmill_Rotation : MonoBehaviour
+public class Rotation : MonoBehaviour
 {
     [SerializeField] float rotationSpeed = 10f; // 回転速度
 
