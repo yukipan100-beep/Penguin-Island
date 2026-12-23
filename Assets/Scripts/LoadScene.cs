@@ -14,6 +14,10 @@ public class LoadScene : MonoBehaviour
 
     public void FadeIn()
     {
+        Debug.Log("フェードイン開始");
+
+        fadeImage.DOKill();
+
         fadeImage.DOFade(0, fadeDuration).SetEase(Ease.OutQuad)
             .OnComplete(() =>
             {
@@ -23,6 +27,8 @@ public class LoadScene : MonoBehaviour
 
     public void FadeOut()
     {
+        Debug.Log("フェードアウト開始");
+
         fadeImage.enabled = true;
 
         fadeImage.DOKill();
