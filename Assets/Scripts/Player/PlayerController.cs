@@ -88,6 +88,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if(hit.gameObject.CompareTag("Ice"))
+        {
+            if (hit.normal.y < 0.5f) return;
+
+            Debug.Log("浮かんでいる氷に着地しました");
+
+            IcePlatform ice = hit.gameObject.GetComponent<IcePlatform>();
+
+            ice.Sink();
+        }
+    }
+
     public void DisableControl()
     {
         enabled = false;
